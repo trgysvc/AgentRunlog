@@ -48,7 +48,8 @@ export function defaultMcpEntry(): { command: string; args: string[] } {
 }
 
 export function isAgentRunlogEntry(entry: unknown): boolean {
-  const s = JSON.stringify(entry);
+  // Case-insensitive so install paths like ".../AgentRunlog/..." are always recognised.
+  const s = JSON.stringify(entry).toLowerCase();
   return s.includes('agentrunlog') || s.includes('runlog hook') || / hook (claude|codex|cursor|antigravity) /.test(s);
 }
 
